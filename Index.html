@@ -1,0 +1,686 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EES N°20 — Agenda de Preceptoras 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Arial,sans-serif;background:#f0f2f5;color:#222;font-size:14px}
+.topbar{background:#1F4E79;color:#fff;padding:10px 18px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.topbar-title{font-size:1rem;font-weight:700}
+.topbar-sub{font-size:.72rem;opacity:.75;margin-top:2px}
+.tabs{background:#fff;border-bottom:2px solid #1F4E79;padding:0 10px;display:flex;flex-wrap:wrap;gap:1px;position:sticky;top:54px;z-index:99;box-shadow:0 2px 4px rgba(0,0,0,.08)}
+.tab{padding:9px 12px;border:none;background:none;cursor:pointer;font-size:.76rem;color:#555;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
+.tab:hover{color:#1F4E79;background:#f0f4ff}
+.tab.active{color:#1F4E79;font-weight:700;border-bottom-color:#1F4E79}
+.content{padding:14px;max-width:900px;margin:0 auto}
+.tab-pane{display:none}
+.tab-pane.active{display:block}
+.card{background:#fff;border-radius:10px;padding:16px;margin-bottom:12px;box-shadow:0 1px 6px rgba(0,0,0,.09)}
+.card-title{font-size:.95rem;font-weight:700;color:#1F4E79;margin-bottom:12px;border-bottom:2px solid #e8eef5;padding-bottom:7px}
+.item{background:#fff;border-radius:8px;padding:10px 14px;margin-bottom:6px;border-left:4px solid #ccc;box-shadow:0 1px 4px rgba(0,0,0,.07);display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.item.done{border-left-color:#375623;background:#f9fff9}
+.item.alerta{border-left-color:#C00000;background:#fff8f8}
+.item-texto{flex:1;font-size:.83rem}
+.item-texto.tachado{text-decoration:line-through;color:#aaa}
+.item-tag{font-size:.68rem;font-weight:700;padding:2px 7px;border-radius:8px;background:#EEF4FF;color:#1F4E79;display:inline-block;margin-bottom:3px}
+.btn-ok{padding:5px 12px;border:none;border-radius:6px;cursor:pointer;font-size:.75rem;font-weight:700;white-space:nowrap;background:#fdecea;color:#C00000}
+.btn-ok.done{background:#375623;color:#fff}
+.obs{width:100%;padding:4px 8px;border:1px solid #d0d9e8;border-radius:5px;font-size:.75rem;margin-top:6px;font-family:inherit}
+.mes-hdr{background:#1F4E79;color:#fff;padding:8px 14px;border-radius:8px;font-weight:700;font-size:.85rem;margin:14px 0 6px}
+.alerta-box{background:#fdecea;border-left:5px solid #C00000;padding:10px 14px;border-radius:7px;margin-bottom:8px;font-size:.83rem}
+.ok-box{background:#e6f4ea;border-left:5px solid #375623;padding:10px 14px;border-radius:7px;margin-bottom:8px;font-size:.83rem}
+.warn-box{background:#fff8e1;border-left:5px solid #C55A11;padding:10px 14px;border-radius:7px;margin-bottom:8px;font-size:.83rem}
+.nombre-input{width:100%;padding:10px;border:2px solid #1F4E79;border-radius:8px;font-size:1rem;font-weight:700;text-align:center;margin-bottom:12px}
+.progreso{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.prog-mc{background:#fff;border-radius:10px;padding:12px 16px;text-align:center;flex:1;min-width:90px;box-shadow:0 1px 6px rgba(0,0,0,.09)}
+.prog-num{font-size:1.6rem;font-weight:800;color:#1F4E79}
+.prog-num.ok{color:#375623}
+.prog-num.danger{color:#C00000}
+.prog-label{font-size:.68rem;color:#888;margin-top:3px}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-title">👩‍🏫 EES N°20 — Agenda de Preceptoras 2026</div>
+  <div class="topbar-sub">Claypole, Almirante Brown · Instructivo de Preceptoras · RA 1650/24</div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab('inicio')">🏠 Inicio</button>
+  <button class="tab" onclick="showTab('diaria')">📋 Tareas diarias</button>
+  <button class="tab" onclick="showTab('quincenal')">📅 Quincenal</button>
+  <button class="tab" onclick="showTab('mensual')">🗓️ Mensual</button>
+  <button class="tab" onclick="showTab('anual')">📆 Anual</button>
+  <button class="tab" onclick="showTab('ausencias')">🚨 Ausencias docentes</button>
+  <button class="tab" onclick="showTab('actos')">🎓 Actos y salidas</button>
+  <button class="tab" onclick="showTab('normativa')">⚖️ Normativa</button>
+  <button class="tab" onclick="showTab('infoutil')">💡 Info útil</button>
+</div>
+
+<div class="content">
+
+<!-- INICIO -->
+<div id="tab-inicio" class="tab-pane active">
+  <div class="card">
+    <div class="card-title">¿Quién usa esta agenda?</div>
+    <input type="text" id="nombre-prec" class="nombre-input" placeholder="Escribí tu nombre y apellido..." value="">
+    <div id="progreso-container" class="progreso"></div>
+    <div class="ok-box">Esta agenda es tu guía de trabajo diaria, quincenal, mensual y anual. Tildá cada tarea cuando la completes. Todo queda guardado en este dispositivo.</div>
+  </div>
+  <div class="card">
+    <div class="card-title">⚡ Recordatorios urgentes de hoy</div>
+    <div id="recordatorios-hoy"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">📞 Contactos clave</div>
+    <table style="width:100%;font-size:.83rem;border-collapse:collapse">
+      <tr style="background:#EEF4FF"><td style="padding:7px 10px;font-weight:700">Director</td><td style="padding:7px 10px">Yanacón Ramón</td></tr>
+      <tr><td style="padding:7px 10px;font-weight:700">Vicedirector</td><td style="padding:7px 10px">Ávila Gustavo</td></tr>
+      <tr style="background:#EEF4FF"><td style="padding:7px 10px;font-weight:700">Secretaria</td><td style="padding:7px 10px">Ramírez Marcela (suplente 2026)</td></tr>
+      <tr><td style="padding:7px 10px;font-weight:700">CITE</td><td style="padding:7px 10px">Rojas Carolina</td></tr>
+      <tr style="background:#EEF4FF"><td style="padding:7px 10px;font-weight:700">OE</td><td style="padding:7px 10px">Herrera Pablo</td></tr>
+      <tr><td style="padding:7px 10px;font-weight:700">Email institucional</td><td style="padding:7px 10px">secundaria20altebrown@abc.gob.ar</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- TAREAS DIARIAS -->
+<div id="tab-diaria" class="tab-pane">
+  <div class="warn-box">⚠ Estas tareas se repiten cada día de clase. No son tildables — son parte de tu rutina permanente.</div>
+  <div class="card">
+    <div class="card-title">☀ Inicio del turno</div>
+    <div class="mes-hdr" style="background:#375623">TM: 7:20 hs. · TT: 12:50 hs.</div>
+    <div id="div-diaria-inicio"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">📋 Durante la jornada</div>
+    <div id="div-diaria-durante"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">🌙 Cierre del turno</div>
+    <div id="div-diaria-cierre"></div>
+  </div>
+  
+    <div class="card">
+    <div class="card-title">📌 Normas permanentes — siempre</div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="background:#fdecea;border-left:4px solid #C00000;padding:8px 12px;border-radius:6px;font-size:.82rem">🚫 <strong>Nunca sacar de la escuela</strong> ningún estado administrativo (registro de asistencia, libro de temas, calificador, planillas) sin permiso previo de Dirección.</div>
+      <div style="background:#fdecea;border-left:4px solid #C00000;padding:8px 12px;border-radius:6px;font-size:.82rem">🚫 <strong>No permitir que los docentes se lleven planillas a su domicilio</strong> — se pierden. Las planillas se completan en la escuela y se devuelven el mismo día.</div>
+      <div style="background:#fff8e1;border-left:4px solid #C55A11;padding:8px 12px;border-radius:6px;font-size:.82rem">⚠ <strong>Cuando vos faltás — licencias propias:</strong> avisar al grupo institucional y a Dirección con la mayor anticipación posible. Tramitar la licencia en tiempo y forma: licencia médica → Sistema de Licencias ABC; licencia administrativa → email institucional de licencias. Ante problemas con el sistema, hacer el reclamo en la mesa de ayuda GLPI (glpi.abc.gob.ar).</div>
+      <div style="background:#fff8e1;border-left:4px solid #C55A11;padding:8px 12px;border-radius:6px;font-size:.82rem">⚠ <strong>Planillas a los docentes:</strong> se entregan <strong>una semana antes</strong> de la fecha del calendario de actividad docente (preinforme, cierre 1C, cierre 2C). No después.</div>
+      <div style="background:#e6f4ea;border-left:4px solid #375623;padding:8px 12px;border-radius:6px;font-size:.82rem">✓ <strong>Ante cualquier duda:</strong> consultar siempre al Equipo de Conducción antes de actuar. Nunca proceder sola ante situaciones nuevas o dudosas.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🚨 Ante cualquier emergencia</div>
+    <div class="alerta-box"><strong>1°</strong> Llamar al 911</div>
+    <div class="alerta-box"><strong>2°</strong> Avisar al Director inmediatamente</div>
+    <div class="alerta-box"><strong>3°</strong> NUNCA dejar solo a un alumno</div>
+    <div class="alerta-box"><strong>4°</strong> Labrar acta del hecho el mismo día</div>
+  </div>
+</div>
+
+<!-- QUINCENAL -->
+<div id="tab-quincenal" class="tab-pane">
+  <div class="card">
+    <div class="card-title">📅 Tareas quincenales — cada 15 días</div>
+    <div id="div-quincenal"></div>
+  </div>
+</div>
+
+<!-- MENSUAL -->
+<div id="tab-mensual" class="tab-pane">
+  <div class="card">
+    <div class="card-title">🗓️ Tareas mensuales</div>
+    <div id="div-mensual"></div>
+  </div>
+</div>
+
+<!-- ANUAL -->
+<div id="tab-anual" class="tab-pane">
+  <div id="div-anual"></div>
+</div>
+
+<!-- AUSENCIAS DOCENTES -->
+<div id="tab-ausencias" class="tab-pane">
+  <div class="alerta-box">Ante la ausencia de un docente, seguí este protocolo en orden estricto.</div>
+  <div class="card">
+    <div class="card-title">🚨 Protocolo de ausencia docente — paso a paso</div>
+    <div id="div-ausencias-proto"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">📋 Registro de ausencias del día (tildá lo que hiciste)</div>
+    <div id="div-ausencias-registro"></div>
+  </div>
+</div>
+
+<!-- ACTOS Y SALIDAS -->
+<div id="tab-actos" class="tab-pane">
+  <div class="card">
+    <div class="card-title">🎓 Actos escolares 2026</div>
+    <div id="div-actos"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">🚌 Salidas educativas — protocolo</div>
+    <div id="div-salidas"></div>
+  </div>
+</div>
+
+<!-- NORMATIVA -->
+<div id="tab-normativa" class="tab-pane">
+  <div class="card">
+    <div class="card-title">⚖️ Marco normativo de referencia</div>
+    <div id="div-normativa"></div>
+  </div>
+</div>
+
+
+<!-- INFO UTIL -->
+<div id="tab-infoutil" class="tab-pane">
+  <div class="warn-box">Esta sección es solo de consulta. No se tilda y no va al panel del Director.</div>
+  
+  <div class="card">
+    <div class="card-title">🖊️ Colores de rayado del Registro de Asistencia</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px">
+      <div style="background:#dbeafe;border-left:5px solid #1d4ed8;padding:10px 14px;border-radius:7px">
+        <div style="font-weight:700;color:#1d4ed8;font-size:.85rem">🔵 AZUL</div>
+        <div style="font-size:.82rem;margin-top:4px">Día de clase normal con asistencia marcada. Raya diagonal azul en los espacios no utilizados al final del día.</div>
+      </div>
+      <div style="background:#dcfce7;border-left:5px solid #15803d;padding:10px 14px;border-radius:7px">
+        <div style="font-weight:700;color:#15803d;font-size:.85rem">🟢 VERDE</div>
+        <div style="font-size:.82rem;margin-top:4px">Feriado nacional o provincial. Se raya toda la fila en verde con la leyenda "Feriado" y el nombre del feriado.</div>
+      </div>
+      <div style="background:#fdecea;border-left:5px solid #C00000;padding:10px 14px;border-radius:7px">
+        <div style="font-weight:700;color:#C00000;font-size:.85rem">🔴 ROJO</div>
+        <div style="font-size:.82rem;margin-top:4px">Asueto o escuela cerrada por disposición de autoridad (Inspección, Supervisión). Se raya en rojo con la leyenda "Asueto" o "Cierre por disposición".</div>
+      </div>
+      <div style="background:#f5f5f5;border-left:5px solid #555;padding:10px 14px;border-radius:7px">
+        <div style="font-weight:700;color:#333;font-size:.85rem">⬜ SIN COLOR / RAYA DIAGONAL</div>
+        <div style="font-size:.82rem;margin-top:4px">Paro docente. Se raya con lápiz o birome negra con la leyenda "Paro" o "Medida de fuerza". No se marca asistencia ese día.</div>
+      </div>
+    </div>
+    <div class="warn-box" style="margin-top:10px;font-size:.8rem">⚠ Nunca dejar espacios en blanco en el Registro de Asistencia. Cada espacio sin completar es una irregularidad en el estado administrativo. Ver Doc. de Apoyo N°7 y N°9 del RA 1650/24.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📊 Cómo calcular la asistencia — fórmulas</div>
+    <div style="display:grid;gap:10px;margin-bottom:10px">
+      <div style="background:#EEF4FF;border-left:5px solid #1F4E79;padding:12px 14px;border-radius:7px">
+        <div style="font-weight:700;color:#1F4E79;font-size:.88rem;margin-bottom:6px">📅 Asistencia media del grupo (mensual)</div>
+        <div style="font-size:.82rem;line-height:1.8">
+          <strong>Fórmula:</strong> suma de asistencias individuales del mes ÷ días hábiles del mes<br>
+          <strong>Ejemplo:</strong> si el curso tiene 30 estudiantes y el mes tuvo 20 días hábiles, la asistencia teórica es 600. Si asistieron en total 480 veces entre todos, la asistencia media es 480 ÷ 20 = <strong>24 estudiantes por día</strong>.<br>
+          <span style="color:#555">→ Este número va en el cierre mensual del Registro de Asistencia.</span>
+        </div>
+      </div>
+      <div style="background:#e6f4ea;border-left:5px solid #375623;padding:12px 14px;border-radius:7px">
+        <div style="font-weight:700;color:#375623;font-size:.88rem;margin-bottom:6px">% Porcentaje de asistencia del grupo</div>
+        <div style="font-size:.82rem;line-height:1.8">
+          <strong>Fórmula:</strong> (asistencia real ÷ asistencia teórica) × 100<br>
+          <strong>Asistencia teórica</strong> = cantidad de estudiantes del curso × días hábiles del mes<br>
+          <strong>Asistencia real</strong> = total de presencias registradas en el mes<br>
+          <strong>Ejemplo:</strong> 30 estudiantes × 20 días = 600 teórica. Si hubo 480 presencias reales: (480 ÷ 600) × 100 = <strong>80 %</strong><br>
+          <span style="color:#555">→ Este porcentaje va en el casillero correspondiente del Registro de Asistencia al cierre del mes.</span>
+        </div>
+      </div>
+      <div style="background:#fff8e1;border-left:5px solid #C55A11;padding:10px 14px;border-radius:7px;font-size:.8rem">
+        ⚠ Los días de paro, feriado o asueto <strong>no cuentan como días hábiles</strong> para el cálculo. Solo se cuentan los días efectivos de clase.
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🚨 Emergencias médicas — qué hacer</div>
+    
+    <div style="background:#fff8e1;border-left:5px solid #C55A11;padding:12px 14px;border-radius:7px;margin-bottom:10px">
+      <div style="font-weight:700;color:#C55A11;font-size:.88rem;margin-bottom:6px">🤢 Si el/la estudiante vomita</div>
+      <div style="font-size:.82rem;line-height:1.7">
+        1. Llevar al estudiante al baño o a un espacio ventilado.<br>
+        2. Avisar al Director inmediatamente.<br>
+        3. Llamar a la familia para que lo retiren.<br>
+        4. Si hay fiebre o el estado empeora: llamar al SAME (107).<br>
+        5. Registrar el episodio en el Parte Diario con hora y nombre del estudiante.
+      </div>
+    </div>
+
+    <div style="background:#fdecea;border-left:5px solid #C00000;padding:12px 14px;border-radius:7px;margin-bottom:10px">
+      <div style="font-weight:700;color:#C00000;font-size:.88rem;margin-bottom:6px">❤️ Si el/la estudiante tiene taquicardia o se siente muy mal del corazón</div>
+      <div style="font-size:.82rem;line-height:1.7">
+        1. Sentar al estudiante en un lugar tranquilo. NO acostarlo de golpe.<br>
+        2. Llamar al SAME (107) o al 911 inmediatamente.<br>
+        3. Avisar al Director inmediatamente.<br>
+        4. Llamar a la familia en paralelo.<br>
+        5. No dejarlo solo. No darle agua ni medicamentos.<br>
+        6. Registrar en el Parte Diario.
+      </div>
+    </div>
+
+    <div style="background:#fdecea;border-left:5px solid #7B0000;padding:12px 14px;border-radius:7px;margin-bottom:10px">
+      <div style="font-weight:700;color:#7B0000;font-size:.88rem;margin-bottom:6px">⚡ Si el/la estudiante tiene una convulsión o crisis epiléptica</div>
+      <div style="font-size:.82rem;line-height:1.7">
+        1. Llamar al SAME (107) o al 911 INMEDIATAMENTE.<br>
+        2. Avisar al Director inmediatamente.<br>
+        3. NO sujetar al estudiante ni meterle nada en la boca.<br>
+        4. Girar suavemente la cabeza hacia un costado para que no se ahogue.<br>
+        5. Alejar objetos con los que pueda golpearse.<br>
+        6. Cronometrar cuánto dura la convulsión para informar al médico.<br>
+        7. Después de la crisis: dejar descansar al estudiante, no dejarlo solo.<br>
+        8. Llamar a la familia inmediatamente.<br>
+        9. Registrar en el Parte Diario: hora, duración y descripción del episodio.
+      </div>
+    </div>
+
+    <div class="ok-box" style="font-size:.8rem">📌 En todos los casos: el Parte Diario debe registrar el episodio con hora, nombre del estudiante, qué pasó, a quién se avisó y a qué hora llegó la familia o el médico.</div>
+  </div>
+</div>
+
+</div>
+
+<script>
+// ═══ NAVEGACION ═══
+function showTab(id) {
+  document.querySelectorAll(".tab-pane").forEach(function(p) { p.classList.remove("active"); });
+  document.querySelectorAll(".tab").forEach(function(t) { t.classList.remove("active"); });
+  document.getElementById("tab-" + id).classList.add("active");
+  event.target.classList.add("active");
+}
+
+// ═══ NOMBRE ═══
+var nombreEl = document.getElementById("nombre-prec");
+nombreEl.value = localStorage.getItem("prec_nombre") || "";
+nombreEl.addEventListener("change", function() {
+  localStorage.setItem("prec_nombre", this.value);
+});
+
+// ═══ DATOS ═══
+var DIARIA_INICIO = [
+  "Llegar a las 7:20 (TM) o 12:50 (TT) — antes que los estudiantes",
+  "Firmar el Libro de Entrada y Salida del personal",
+  "Verificar la presencia de los docentes que ingresan en el primer módulo",
+  "Ante ausencia de un docente: avisar inmediatamente al Director antes de que empiece la clase",
+  "Abrir el aula o asegurarse de que esté disponible para el ingreso de los estudiantes",
+  "Controlar el ingreso de estudiantes — marcar tardanzas (T) desde la hora de inicio",
+  "Distribuir el Libro de Temas a cada docente que ingresa"
+];
+
+var DIARIA_DURANTE = [
+  "Distribuir el Libro de Temas al inicio de cada módulo y retirarlo al finalizar",
+  "Verificar que el docente completó y firmó el Libro de Temas antes de retirarlo",
+  "Registrar en el Libro de Temas 'Docente ausente' cuando no hay docente — nunca dejarlo en blanco",
+  "Registrar retiros anticipados de estudiantes: nombre del alumno, nombre del adulto que retira, hora",
+  "No permitir que ningún alumno circule fuera del aula sin autorización durante la clase",
+  "Controlar los baños durante los recreos — no permitir permanencia prolongada",
+  "Estar en el sector asignado durante los recreos",
+  "Ante cualquier situación de convivencia: intervenir y avisar al Director o EOE según gravedad",
+  "Ante cualquier emergencia médica o accidente: NO mover al estudiante, llamar al 107/911 y avisar al Director"
+];
+
+var DIARIA_CIERRE = [
+  "Completar el Parte Diario con TODAS las novedades del turno",
+  "Registrar en el Parte Diario: docentes ausentes, coberturas, retiros, incidentes",
+  "Dejar el Parte Diario en el escritorio del Director antes del fin del turno",
+  "Anotar en el cuaderno de comunicaciones los mensajes pendientes para el turno siguiente",
+  "Archivar los registros del día",
+  "Verificar que el aula quedó ordenada y cerrada"
+];
+
+var QUINCENAL = [
+  {tag:"Asistencia", texto:"Realizar el cómputo quincenal de inasistencias de TODOS los cursos a cargo"},
+  {tag:"Asistencia", texto:"Identificar estudiantes que se acercan al umbral de 10 inasistencias y informar a Dirección"},
+  {tag:"Asistencia", texto:"Al llegar a 10 inasistencias: confeccionar acta de notificación y entregar a la familia con firma de recibido"},
+  {tag:"Asistencia", texto:"Al llegar a 20 inasistencias: comunicar a Dirección para citar a la familia y labrar acta de compromiso"},
+  {tag:"Asistencia", texto:"Al llegar a 28 inasistencias: comunicar urgente a Dirección — intervención institucional obligatoria"},
+  {tag:"Libro de Temas", texto:"Verificar que todos los docentes completaron el Libro de Temas sin espacios en blanco"},
+  {tag:"Libro de Temas", texto:"Informar a Dirección los docentes que no completaron el Libro de Temas"},
+];
+
+var MENSUAL = [
+
+  {tag:"Registro asistencia", texto:"Cierre mensual del Registro de Asistencia: calcular el porcentaje de asistencia mensual, la media y verificar los dias habiles del mes"},
+  {tag:"Planillas docentes", texto:"Verificar que las planillas de preinforme o cierre de cuatrimestre fueron entregadas a los docentes con una semana de anticipacion (segun calendario de actividad docente)"},
+  {tag:"Boletin digital", texto:"Verificar que el Boletin Digital esta al dia en la plataforma BC: materias pendientes y trayectoria de los estudiantes cargadas"},
+  {tag:"Doc. Apoyo 7 y 9", texto:"Verificar que las planillas de intensificacion y recursantes estan completas segun los Documentos de Apoyo 7 y 9 del RA 1650/24"},
+
+  {tag:"Cuaderno comunicaciones", texto:"Completar la asistencia del mes en los cuadernos de comunicaciones de los estudiantes"},
+  {tag:"Legajos", texto:"Verificar que los legajos de los estudiantes incorporados ese mes están completos (ficha de inscripción, documentación)"},
+  {tag:"Asistencia sistema digital", texto:"Verificar coherencia entre el registro de asistencia físico y el sistema digital"},
+  {tag:"Actas inasistencias", texto:"Verificar que todas las actas de 10/20/28 inasistencias del mes fueron entregadas con firma y archivadas en legajo"},
+  {tag:"EDTE", texto:"Informar a la CITE (Rojas Carolina) sobre novedades de asistencia relevantes para las trayectorias educativas"},
+];
+
+var ANUAL_ITEMS = [
+  {mes:"FEBRERO — Inicio del ciclo", items:[
+    {tag:"Estados administrativos", texto:"Habilitar todos los Estados Administrativos: Registro de Asistencia, Libro de Temas, Calificador", id:"a_feb_1"},
+    {tag:"Legajos", texto:"Ordenar y verificar los legajos de todos los estudiantes desde el primer día", id:"a_feb_2"},
+    {tag:"AIC", texto:"Presentar el AIC 2026 a los estudiantes de cada curso en la primera semana. Recolectar firmas", id:"a_feb_3"},
+    {tag:"AIC", texto:"Entregar el AIC a las familias en la reunión de inicio. Firma de recibido del adulto", id:"a_feb_4"},
+    {tag:"Suplencias", texto:"Verificar y conocer el orden de suplencias propio según el Anexo C del PPR", id:"a_feb_5"},
+  ]},
+  {mes:"MARZO — Primeras semanas", items:[
+    {tag:"Asistencia", texto:"Verificar que el sistema digital de asistencia está funcionando. Avisar a Dirección si hay problemas", id:"a_mar_1"},
+    {tag:"Calificador", texto:"Verificar que los calificadores digitales están habilitados para todos los docentes antes de mayo", id:"a_mar_2"},
+    {tag:"Legajos", texto:"Completar la documentación faltante de los legajos de estudiantes (certificados médicos, DNI, etc.)", id:"a_mar_3"},
+    {tag:"Comunicaciones", texto:"Inicio de comunicación con familias: presentación personal, canales de comunicación disponibles", id:"a_mar_4"},
+  ]},
+  {mes:"ABRIL — Supervisión de estados administrativos", items:[
+    {tag:"Visado ABRIL", texto:"Visado de Estados Administrativos ABRIL: verificar Registro de Asistencia completo sin espacios en blanco", id:"a_abr_1"},
+    {tag:"Visado ABRIL", texto:"Visado ABRIL: verificar Libro de Temas sin borrones, con fecha y firma de docente en cada clase", id:"a_abr_2"},
+    {tag:"Visado ABRIL", texto:"Visado ABRIL: verificar que el Calificador digital está habilitado y con notas cargadas", id:"a_abr_3"},
+    {tag:"Familias", texto:"Reunión de familias 1° año: acompañar la convocatoria y el registro de asistencia de las familias", id:"a_abr_4"},
+    {tag:"Acuerdo 3", texto:"Primer cómputo de inasistencias del ciclo: listado nominalizado de estudiantes por umbral", id:"a_abr_5"},
+  ]},
+  {mes:"MAYO — Delegados y seguimiento", items:[
+    {tag:"CE", texto:"Acompañar la organización de la elección de delegados en cada curso (Acuerdo N°6)", id:"a_may_1"},
+    {tag:"Asistencia", texto:"Cómputo acumulado de inasistencias: identificar estudiantes que superaron el umbral de 10", id:"a_may_2"},
+    {tag:"Comunicaciones", texto:"Verificar que los docentes están usando el cuaderno de comunicaciones para notificar a las familias", id:"a_may_3"},
+  ]},
+  {mes:"JUNIO — Cierre del 1er cuatrimestre", items:[
+    {tag:"Boletín digital", texto:"Verificar que TODOS los docentes cargaron las notas del 1C en el sistema antes del cierre", id:"a_jun_1"},
+    {tag:"Boletín digital", texto:"Verificar que las notas de intensificación estricta fueron cargadas correctamente (AA/CCA/CSA)", id:"a_jun_2"},
+    {tag:"Boletín digital", texto:"Entregar los boletines del 1C a las familias con firma de recibido. Registrar quiénes no retiraron", id:"a_jun_3"},
+    {tag:"Asistencia", texto:"Cómputo final de inasistencias del 1C. Listado nominalizado por umbral (10/20/28)", id:"a_jun_4"},
+    {tag:"Legajos", texto:"Archivar en cada legajo las actas de inasistencias del 1C", id:"a_jun_5"},
+  ]},
+  {mes:"AGOSTO — Inicio del 2do cuatrimestre", items:[
+    {tag:"Visado AGOSTO", texto:"Visado de Estados Administrativos AGOSTO: Registro de Asistencia, Libro de Temas, Calificador 2C iniciado", id:"a_ago_1"},
+    {tag:"Asistencia", texto:"Reiniciar el cómputo de inasistencias del 2C. Alertar sobre estudiantes que ya tenían 28 en el 1C", id:"a_ago_2"},
+    {tag:"Calificador", texto:"Verificar que los docentes iniciaron la carga de notas del 2C en el sistema", id:"a_ago_3"},
+    {tag:"Acuerdo 7", texto:"Acompañar los talleres de convivencia del EOE en jornada docente del 8 de agosto", id:"a_ago_4"},
+  ]},
+  {mes:"SEPTIEMBRE — Elecciones CE y actividades", items:[
+    {tag:"CE", texto:"Acompañar las elecciones del Centro de Estudiantes (estimado 16/9). Controlar ingreso/egreso de estudiantes", id:"a_sep_1"},
+    {tag:"Articulación primaria", texto:"Acompañar el Zombofest (semana del 21/9): control de ingreso/egreso de estudiantes de la EP N°66", id:"a_sep_2"},
+    {tag:"Asistencia", texto:"Cómputo quincenal y monitoreo de inasistencias del 2C", id:"a_sep_3"},
+  ]},
+  {mes:"OCTUBRE — Supervisión estados administrativos", items:[
+    {tag:"Visado OCTUBRE", texto:"Visado de Estados Administrativos OCTUBRE: Registro de Asistencia, Libro de Temas, Calificador 2C", id:"a_oct_1"},
+    {tag:"Asistencia", texto:"Cómputo acumulado 2C: comunicar a Dirección estudiantes en umbral de 28 inasistencias", id:"a_oct_2"},
+    {tag:"Comunicaciones", texto:"Verificar que los docentes están usando el cuaderno de comunicaciones para notificar intensificación", id:"a_oct_3"},
+  ]},
+  {mes:"NOVIEMBRE — Intensificación estricta y boletines", items:[
+    {tag:"Intensificación", texto:"Comunicar a las familias (con nota firmada) el cronograma de intensificación estricta de su hijo/a", id:"a_nov_1"},
+    {tag:"Boletín digital", texto:"Verificar que los docentes cargaron los resultados de la intensificación estricta de noviembre", id:"a_nov_2"},
+    {tag:"Boletín digital", texto:"Entregar los boletines finales a las familias con firma de recibido", id:"a_nov_3"},
+    {tag:"Acuerdo 7", texto:"Controlar que las cajas de celulares siguen en uso en todas las aulas", id:"a_nov_4"},
+  ]},
+  {mes:"DICIEMBRE — Cierre del ciclo", items:[
+    {tag:"Visado DICIEMBRE", texto:"Visado de Estados Administrativos DICIEMBRE: verificación final de Registros, Temarios y Calificadores", id:"a_dic_1"},
+    {tag:"Legajos", texto:"Verificar que todos los legajos están completos y archivados correctamente", id:"a_dic_2"},
+    {tag:"Boletín digital", texto:"Verificar el cierre definitivo de los calificadores digitales de TODOS los docentes", id:"a_dic_3"},
+    {tag:"Estadísticas", texto:"Elaborar el resumen anual de inasistencias por curso para Dirección", id:"a_dic_4"},
+    {tag:"Inventario", texto:"Entregar a Dirección el inventario de materiales y registros a cargo", id:"a_dic_5"},
+  ]},
+];
+
+var AUSENCIAS_PROTO = [
+  "Apenas se detecta la ausencia: avisar INMEDIATAMENTE al Director o Vicedirector",
+  "Registrar en el Parte Diario: nombre del docente ausente, hora, turno y curso afectado",
+  "Verificar si el docente tiene cobertura asignada. Si no la hay, informar a Dirección para que se active el Plan de Continuidad Pedagógica (Acuerdo N°1)",
+  "Si el docente avisa por WhatsApp o llamada: trasladar la información al grupo institucional y al Director — NO gestionar la cobertura por cuenta propia",
+  "En el Libro de Temas del curso afectado: anotar 'Docente ausente' — NUNCA dejar en blanco"
+];
+
+var ACTOS = [
+  {fecha:"25 de marzo", nombre:"Día Nacional de la Memoria por la Verdad y la Justicia", tipo:"Acto"},
+  {fecha:"2 de abril", nombre:"Día del Veterano y de los Caídos en la Guerra de Malvinas", tipo:"Acto"},
+  {fecha:"25 de mayo", nombre:"Día de la Patria — Revolución de Mayo", tipo:"Acto"},
+  {fecha:"20 de junio", nombre:"Día de la Bandera", tipo:"Acto"},
+  {fecha:"9 de julio", nombre:"Día de la Independencia", tipo:"Acto"},
+  {fecha:"17 de agosto", nombre:"Día del Libertador General San Martín", tipo:"Acto"},
+  {fecha:"11 de septiembre", nombre:"Día del Maestro / Fallecimiento de Sarmiento", tipo:"Acto"},
+  {fecha:"21 de septiembre", nombre:"Día del Estudiante — Primavera", tipo:"Acto"},
+  {fecha:"12 de octubre", nombre:"Día del Respeto a la Diversidad Cultural", tipo:"Acto"},
+  {fecha:"20 de noviembre", nombre:"Día de la Soberanía Nacional", tipo:"Acto"},
+  {fecha:"Diciembre", nombre:"Acto de Egresados 2026", tipo:"Acto especial"},
+];
+
+var NORMATIVA = [
+  {n:"Decreto 2299/11", desc:"Reglamento General de Instituciones Educativas. Arts. relevantes: obligación de cuidado, organización de la jornada, funciones del personal."},
+  {n:"Resolución 1650/24", desc:"Régimen Académico vigente. Regula asistencia, evaluación, intensificación, trayectorias. Sus Documentos de Apoyo N°1 al N°14 son de consulta obligatoria."},
+  {n:"Doc. de Apoyo N°3", desc:"Estados administrativos: cómo completar correctamente el Registro de Asistencia y el Libro de Temas."},
+  {n:"Doc. de Apoyo N°7", desc:"Intensificación de la enseñanza: propuestas nominalizadas para estudiantes TEP y TED."},
+  {n:"Doc. de Apoyo N°9", desc:"Estados administrativos docentes: calificador digital, boletín, cierre de cuatrimestre."},
+  {n:"Acuerdo Institucional N°3", desc:"Asistencia de Baja Intensidad: umbrales 10/20/28 inasistencias, actas de notificación y compromiso."},
+  {n:"Acuerdo Institucional N°7", desc:"Convivencia y Políticas de Cuidado: AIC, cajas de celulares, talleres EOE."},
+  {n:"PPR 2026 — Anexo B y C", desc:"Personal a cargo por día y turno. Orden de suplencias de preceptoras."},
+  {n:"Instructivo de Preceptoras EES N°20", desc:"Documento institucional con las 17 secciones de procedimientos específicos de la EES N°20."},
+];
+
+// ═══ RENDER TAREAS DIARIAS ═══
+function renderLista(items, containerId, prefijo) {
+  var el = document.getElementById(containerId);
+  if (!el) return;
+  var html = "";
+  items.forEach(function(txt, i) {
+    html += '<div style="display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid #f0f0f0">';
+    html += '<span style="font-size:1rem;min-width:20px">▸</span>';
+    html += '<span style="font-size:.83rem">' + txt + '</span>';
+    html += '</div>';
+  });
+  el.innerHTML = html;
+}
+
+renderLista(DIARIA_INICIO, "div-diaria-inicio", "ini");
+renderLista(DIARIA_DURANTE, "div-diaria-durante", "dur");
+renderLista(DIARIA_CIERRE, "div-diaria-cierre", "cie");
+
+// ═══ RENDER QUINCENAL ═══
+function renderQuincenal() {
+  var el = document.getElementById("div-quincenal");
+  if (!el) return;
+  var html = "";
+  QUINCENAL.forEach(function(item, i) {
+    var id = "q_" + i;
+    var ok = localStorage.getItem(id) === "1";
+    html += '<div class="item' + (ok?" done":"") + '" data-id="' + id + '" data-tipo="quincenal">';
+    html += '<div style="flex:1"><span class="item-tag">' + item.tag + '</span><br>';
+    html += '<span class="item-texto' + (ok?" tachado":"") + '">' + item.texto + '</span>';
+    html += '<div><input type="text" value="' + (localStorage.getItem(id+"_obs")||"") + '" placeholder="Observacion..." class="obs item-obs" data-id="' + id + '"></div></div>';
+    html += '<button class="btn-ok' + (ok?" done":"") + '" data-id="' + id + '" data-tipo="quincenal">' + (ok?"✓ Hecho":"Pendiente") + '</button>';
+    html += '</div>';
+  });
+  el.innerHTML = html;
+}
+
+// ═══ RENDER MENSUAL ═══
+function renderMensual() {
+  var el = document.getElementById("div-mensual");
+  if (!el) return;
+  var html = "";
+  MENSUAL.forEach(function(item, i) {
+    var id = "m_" + i;
+    var ok = localStorage.getItem(id) === "1";
+    html += '<div class="item' + (ok?" done":"") + '" data-id="' + id + '" data-tipo="mensual">';
+    html += '<div style="flex:1"><span class="item-tag">' + item.tag + '</span><br>';
+    html += '<span class="item-texto' + (ok?" tachado":"") + '">' + item.texto + '</span>';
+    html += '<div><input type="text" value="' + (localStorage.getItem(id+"_obs")||"") + '" placeholder="Observacion..." class="obs item-obs" data-id="' + id + '"></div></div>';
+    html += '<button class="btn-ok' + (ok?" done":"") + '" data-id="' + id + '" data-tipo="mensual">' + (ok?"✓ Hecho":"Pendiente") + '</button>';
+    html += '</div>';
+  });
+  el.innerHTML = html;
+}
+
+// ═══ RENDER ANUAL ═══
+function renderAnual() {
+  var el = document.getElementById("div-anual");
+  if (!el) return;
+  var html = "";
+  ANUAL_ITEMS.forEach(function(bloque) {
+    html += '<div class="mes-hdr">📅 ' + bloque.mes + '</div>';
+    bloque.items.forEach(function(item) {
+      var ok = localStorage.getItem(item.id) === "1";
+      html += '<div class="item' + (ok?" done":"") + '" data-id="' + item.id + '" data-tipo="anual">';
+      html += '<div style="flex:1"><span class="item-tag">' + item.tag + '</span><br>';
+      html += '<span class="item-texto' + (ok?" tachado":"") + '">' + item.texto + '</span>';
+      html += '<div><input type="text" value="' + (localStorage.getItem(item.id+"_obs")||"") + '" placeholder="Observacion..." class="obs item-obs" data-id="' + item.id + '"></div></div>';
+      html += '<button class="btn-ok' + (ok?" done":"") + '" data-id="' + item.id + '" data-tipo="anual">' + (ok?"✓ Hecho":"Pendiente") + '</button>';
+      html += '</div>';
+    });
+  });
+  el.innerHTML = html;
+}
+
+// ═══ RENDER AUSENCIAS ═══
+function renderAusencias() {
+  var el = document.getElementById("div-ausencias-proto");
+  if (!el) return;
+  var html = "";
+  AUSENCIAS_PROTO.forEach(function(txt, i) {
+    html += '<div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #f0f0f0;align-items:flex-start">';
+    html += '<span style="background:#1F4E79;color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;flex-shrink:0">' + (i+1) + '</span>';
+    html += '<span style="font-size:.83rem">' + txt + '</span></div>';
+  });
+  el.innerHTML = html;
+
+  var reg = document.getElementById("div-ausencias-registro");
+  if (!reg) return;
+  var items = [
+    {id:"aus_r1", texto:"Avisé al Director/Vicedirector inmediatamente"},
+    {id:"aus_r2", texto:"Registré la ausencia en el Parte Diario"},
+    {id:"aus_r3", texto:"Verifiqué si hay cobertura asignada"},
+    {id:"aus_r4", texto:"Anoté 'Docente ausente' en el Libro de Temas"},
+    {id:"aus_r5", texto:"Verifiqué que el docente presentó justificación en plazo"},
+  ];
+  var html2 = "";
+  items.forEach(function(item) {
+    var ok = localStorage.getItem(item.id) === "1";
+    html2 += '<div class="item' + (ok?" done":"") + '" data-id="' + item.id + '" data-tipo="ausencias">';
+    html2 += '<span class="item-texto' + (ok?" tachado":"") + '">' + item.texto + '</span>';
+    html2 += '<button class="btn-ok' + (ok?" done":"") + '" data-id="' + item.id + '" data-tipo="ausencias">' + (ok?"✓ Hecho":"Pendiente") + '</button>';
+    html2 += '</div>';
+  });
+  reg.innerHTML = html2;
+}
+
+// ═══ RENDER ACTOS ═══
+function renderActos() {
+  var el = document.getElementById("div-actos");
+  if (!el) return;
+  var html = "";
+  ACTOS.forEach(function(acto, i) {
+    var id = "act_" + i;
+    var ok = localStorage.getItem(id) === "1";
+    html += '<div class="item' + (ok?" done":"") + '" data-id="' + id + '" data-tipo="actos">';
+    html += '<div style="flex:1"><span class="item-tag">' + acto.fecha + '</span><br>';
+    html += '<span class="item-texto' + (ok?" tachado":"") + '">' + acto.nombre + '</span></div>';
+    html += '<button class="btn-ok' + (ok?" done":"") + '" data-id="' + id + '" data-tipo="actos">' + (ok?"✓ Realizado":"Pendiente") + '</button>';
+    html += '</div>';
+  });
+
+  var html2 = '<div class="mes-hdr" style="background:#375623">Protocolo para salidas educativas</div>';
+  var salidas = [
+    "Verificar que el listado de estudiantes autorizados está firmado por los padres",
+    "Controlar el ingreso al transporte con lista en mano",
+    "Llevar la lista de contactos de emergencia de los estudiantes",
+    "Avisar al Director cualquier novedad durante la salida",
+    "Controlar el regreso con lista en mano antes de dispersar el grupo"
+  ];
+  salidas.forEach(function(s) {
+    html2 += '<div style="display:flex;gap:8px;padding:7px 0;border-bottom:1px solid #f0f0f0"><span>▸</span><span style="font-size:.83rem">' + s + '</span></div>';
+  });
+  document.getElementById("div-salidas").innerHTML = html2;
+  el.innerHTML = html;
+}
+
+// ═══ RENDER NORMATIVA ═══
+function renderNormativa() {
+  var el = document.getElementById("div-normativa");
+  if (!el) return;
+  var html = "";
+  NORMATIVA.forEach(function(n) {
+    html += '<div style="padding:9px 0;border-bottom:1px solid #eee">';
+    html += '<div style="font-weight:700;color:#1F4E79;font-size:.83rem">' + n.n + '</div>';
+    html += '<div style="font-size:.8rem;color:#444;margin-top:3px">' + n.desc + '</div>';
+    html += '</div>';
+  });
+  el.innerHTML = html;
+}
+
+// ═══ RECORDATORIOS HOY ═══
+function renderRecordatorios() {
+  var HOY = new Date();
+  var mes = HOY.getMonth() + 1;
+  var recordatorios = [];
+
+  // Según el mes, mostrar recordatorios relevantes
+  if (mes === 2) recordatorios = ["Habilitar todos los Estados Administrativos hoy mismo","Ordenar legajos de los estudiantes","Presentar el AIC a los cursos esta semana"];
+  else if (mes === 3) recordatorios = ["Verificar calificadores habilitados antes de mayo","Completar documentación de legajos"];
+  else if (mes === 4) recordatorios = ["VISADO DE ESTADOS ADMINISTRATIVOS — ABRIL","Cómputo de inasistencias del mes","Reunión de familias 1° año esta semana"];
+  else if (mes === 6) recordatorios = ["CIERRE DEL 1ER CUATRIMESTRE — verificar notas cargadas","Entrega de boletines a familias","Cómputo final de inasistencias 1C"];
+  else if (mes === 8) recordatorios = ["VISADO DE ESTADOS ADMINISTRATIVOS — AGOSTO","Reiniciar cómputo de inasistencias del 2C","Jornada docente 8 de agosto"];
+  else if (mes === 10) recordatorios = ["VISADO DE ESTADOS ADMINISTRATIVOS — OCTUBRE","Verificar cajas de celulares en uso"];
+  else if (mes === 11) recordatorios = ["Comunicar a familias el cronograma de intensificación","Verificar carga de notas de intensificación"];
+  else if (mes === 12) recordatorios = ["VISADO DE ESTADOS ADMINISTRATIVOS — DICIEMBRE","Verificar cierre de calificadores","Completar legajos antes del cierre"];
+
+  var el = document.getElementById("recordatorios-hoy");
+  if (!el) return;
+  if (recordatorios.length === 0) {
+    el.innerHTML = '<div class="ok-box">Sin recordatorios urgentes para este mes.</div>';
+  } else {
+    el.innerHTML = recordatorios.map(function(r) {
+      return '<div class="alerta-box">⚠ ' + r + '</div>';
+    }).join("");
+  }
+}
+
+// ═══ PROGRESO ═══
+function calcProgreso() {
+  var total = 0, hechos = 0;
+  // Contar items tildables
+  QUINCENAL.forEach(function(_, i) { total++; if (localStorage.getItem("q_"+i)==="1") hechos++; });
+  MENSUAL.forEach(function(_, i) { total++; if (localStorage.getItem("m_"+i)==="1") hechos++; });
+  ANUAL_ITEMS.forEach(function(b) { b.items.forEach(function(item) { total++; if (localStorage.getItem(item.id)==="1") hechos++; }); });
+
+  var el = document.getElementById("progreso-container");
+  if (!el) return;
+  var pct = total > 0 ? Math.round(hechos/total*100) : 0;
+  var nombre = localStorage.getItem("prec_nombre") || "Preceptora";
+  el.innerHTML = '<div class="prog-mc"><div class="prog-num ok">' + hechos + '</div><div class="prog-label">Tareas completadas</div></div>' +
+    '<div class="prog-mc"><div class="prog-num danger">' + (total-hechos) + '</div><div class="prog-label">Pendientes</div></div>' +
+    '<div class="prog-mc"><div class="prog-num">' + pct + '%</div><div class="prog-label">Cumplimiento</div></div>';
+}
+
+// ═══ EVENT DELEGATION ═══
+document.addEventListener("click", function(e) {
+  if (e.target.classList.contains("btn-ok")) {
+    var id = e.target.getAttribute("data-id");
+    var ok = localStorage.getItem(id) === "1";
+    localStorage.setItem(id, ok ? "0" : "1");
+    var tipo = e.target.getAttribute("data-tipo");
+    if (tipo === "quincenal") renderQuincenal();
+    else if (tipo === "mensual") renderMensual();
+    else if (tipo === "anual") renderAnual();
+    else if (tipo === "ausencias") renderAusencias();
+    else if (tipo === "actos") renderActos();
+    calcProgreso();
+  }
+});
+
+document.addEventListener("change", function(e) {
+  if (e.target.classList.contains("item-obs")) {
+    var id = e.target.getAttribute("data-id");
+    localStorage.setItem(id + "_obs", e.target.value);
+  }
+});
+
+// ═══ INIT ═══
+window.onload = function() {
+  renderQuincenal();
+  renderMensual();
+  renderAnual();
+  renderAusencias();
+  renderActos();
+  renderNormativa();
+  renderRecordatorios();
+  calcProgreso();
+};
+</script>
+</body>
+</html>
+
+</body></html>
